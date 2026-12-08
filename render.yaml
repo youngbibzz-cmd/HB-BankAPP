@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: hb-bankapp
+    runtime: node
+    rootDir: backend
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_NAME
+        value: young
+      - key: ADMIN_EMAIL
+        value: youngbibzz@gmail.com
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: CURRENCY
+        value: NGN

@@ -49,3 +49,8 @@ The root `npm run dev` command starts the MongoDB-backed API and React/Vite fron
 - `POST /api/transfers`, `POST /api/bills/pay`, `POST /api/loans/apply`
 - `POST /api/fixed-deposits`
 - `POST /api/savings`, `POST /api/savings/:id/contributions`, `POST /api/savings/:id/withdrawals`
+
+
+## Render deployment
+
+The repository root `render.yaml` deploys this backend and its Vite client together as one Render web service. Render builds with `npm ci && npm run build` and starts with `npm start`; the Express server serves `dist/` and listens on Render's assigned port. Set private `MONGO_URI` and `ADMIN_PASSWORD` values in Render. Use a dedicated database name such as `hb_bankapp_sandbox`; do not point a demo app at another application's production database.

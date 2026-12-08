@@ -1,5 +1,6 @@
 require("dotenv").config({ path: require("node:path").join(__dirname, "..", ".env") });
 const crypto = require("node:crypto");
+const path = require("node:path");
 const express = require("express");
 const cors = require("cors");
 const helmet = require("helmet");
@@ -324,6 +325,14 @@ app.post("/api/savings/:id/withdrawals", auth, customerOnly, asyncRoute(async (r
   res.json(await getDashboard(req.userId));
 }));
 
+const clientBuild = path.join(__dirname, "..", "dist");
+app.use(express.static(clientBuild, { index: false }));
+app.use((req, res, next) => {
+  if (req.method === "GET" && !req.path.startsWith("/api/")) {
+    return res.sendFile(path.join(clientBuild, "index.html"), (error) => error && next(error));
+  }
+  return next();
+});
 app.use((req, res) => res.status(404).json({ message: "Endpoint not found." }));
 app.use((err, req, res, next) => {
   if (res.headersSent) return next(err);
@@ -338,7 +347,7 @@ app.use((err, req, res, next) => {
 async function start() {
   await connectDB();
   await ensureAdminAccount();
-  app.listen(port, "127.0.0.1", () => console.log(`Harbor sandbox API connected to MongoDB and listening at http://127.0.0.1:${port}`));
+  app.listen(port, "0.0.0.0", () => console.log(`Harbor sandbox is listening on port ${port}`));
 }
 
 start().catch((err) => {
